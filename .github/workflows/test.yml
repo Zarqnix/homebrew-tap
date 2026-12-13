@@ -1,0 +1,37 @@
+# Audit and install the formula on macOS for every pull request. Read-only token, no secrets.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tap this checkout
+        run: |
+          brew tap-new --no-git zarqnix/ci
+          cp Formula/gasket.rb "$(brew --repository zarqnix/ci)/Formula/"
+      - name: Audit
+        run: brew audit --strict --formula zarqnix/ci/gasket
+      - name: Install
+        run: brew install --formula zarqnix/ci/gasket
+      - name: Test
+        run: brew test zarqnix/ci/gasket
+      - name: A real run blocks .env and makes a valid receipt
+        run: |
+          mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p"
+          echo 'API_KEY=not-a-real-secret' > .env
+          if gasket run --no-pty -- cat .env; then echo ".env was readable"; exit 1; fi
+          gasket run --no-pty -- sh -c 'echo ok > hello.txt'
+          grep -qx ok hello.txt
+          gasket verify gasket_receipt.json
+      - name: Uninstall
+        run: brew uninstall gasket
