@@ -19,6 +19,8 @@ jobs:
         run: |
           brew tap-new --no-git zarqnix/ci
           cp Formula/gasket.rb "$(brew --repository zarqnix/ci)/Formula/"
+          # Homebrew 6 refuses formulae from taps the user hasn't trusted.
+          brew trust --formula zarqnix/ci/gasket
       - name: Audit
         run: brew audit --strict --formula zarqnix/ci/gasket
       - name: Install
