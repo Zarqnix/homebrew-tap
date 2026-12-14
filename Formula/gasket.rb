@@ -4,8 +4,8 @@ class Gasket < Formula
   desc "Local sandbox and flight recorder for AI coding agents"
   homepage "https://zarqnix.com/gasket"
   # The same archive and SHA-256 as the GitHub release and the install script.
-  url "https://github.com/Zarqnix/gasket/releases/download/v0.1.1/gasket-macos-universal.tar.gz"
-  sha256 "b93db38c2f88318266a6ca5970888af11d31887972da28f19881edf9ba1c6c05"
+  url "https://github.com/Zarqnix/gasket/releases/download/v0.1.2/gasket-macos-universal.tar.gz"
+  sha256 "a7a0615f7a35f0e6f4d0006b1fe153ccd581c407b9e9f376e2d1f5c55b9f102a"
   license "Apache-2.0"
 
   livecheck do
