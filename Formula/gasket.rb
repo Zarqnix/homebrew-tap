@@ -18,7 +18,6 @@ class Gasket < Formula
   # hasn't been run on an Intel Mac yet.
   depends_on arch: :arm64
   depends_on macos: :ventura
-  depends_on :macos
 
   def install
     bin.install "gasket"
